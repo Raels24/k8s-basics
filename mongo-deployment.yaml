@@ -14,19 +14,19 @@ spec:
     spec:
       serviceAccountName: bsc-ssd-y4-2025-sa
       containers:
-      - name: mongo
-        image: bitnami/mongodb:latest
+      - image: bitnami/mongodb:latest
+        name: mongo
         env:
         - name: MONGODB_ROOT_PASSWORD
           valueFrom:
-            configMapKeyRef:
-              name: mongodb-config
+            secretKeyRef:
               key: password
+              name: mongodb-secret
         - name: MONGODB_ROOT_USER
           valueFrom:
             configMapKeyRef:
-              name: mongodb-config
               key: username
+              name: mongodb-config
         ports:
         - containerPort: 27017
         volumeMounts:
